@@ -253,12 +253,14 @@ select.sel:focus{border-color:var(--amber)}
 /* ============ CHAPTERS ============ */
 .chapters{display:flex;flex-direction:column;gap:9px}
 .chapter{border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line);
-  overflow:hidden;transition:border-color .2s,background .2s,transform .18s}
+  overflow:hidden;transition:border-color .2s,background .2s}
 .chapter:hover{border-color:var(--line-2)}
 .chapter.active{border-color:color-mix(in srgb,var(--amber) 60%,transparent);
   background:linear-gradient(120deg,color-mix(in srgb,var(--amber) 12%,var(--surface-2)),var(--surface-2) 60%);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--amber) 24%,transparent),0 8px 26px rgba(255,176,32,.12)}
-.ch-main{display:flex;align-items:center;gap:13px;padding:13px 14px;width:100%;text-align:left}
+.ch-row{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px}
+.ch-main{display:flex;align-items:center;gap:13px;flex:1;min-width:0;text-align:left;
+  padding:0;border-radius:10px;transition:transform .18s}
 .ch-main:active{transform:scale(.995)}
 .ch-num{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
   font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;color:#0A1418;transition:transform .2s}
@@ -325,11 +327,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   background:var(--text-3);transition:.22s cubic-bezier(.2,.8,.25,1)}
 .switch[aria-checked="true"] .track{background:linear-gradient(120deg,var(--amber),var(--amber-2));border-color:transparent}
 .switch[aria-checked="true"] .track::after{left:22px;background:#0A1418}
-.set-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.keys span{font-size:.68rem;color:var(--text-3);display:inline-flex;align-items:center;gap:5px}
-kbd{font-family:var(--font-mono);font-size:.66rem;padding:2px 6px;border-radius:5px;
-  background:var(--surface-3);border:1px solid var(--line-2);color:var(--text-2)}
+.set-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sa-note{flex:1 1 220px;font-size:.72rem;color:var(--text-3);line-height:1.5}
 
 /* ============ PLAYER ============ */
 .player{position:fixed;left:0;right:0;bottom:0;z-index:80;
@@ -350,7 +350,7 @@ kbd{font-family:var(--font-mono);font-size:.66rem;padding:2px 6px;border-radius:
 .seek-knob{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;
   background:var(--paper);border:3px solid var(--amber);transform:translate(-50%,-50%) scale(0);
   transition:transform .16s;box-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}
-.seek:hover .seek-knob,.seek.drag .seek-knob,.seek:focus-visible .seek-knob{transform:translate(-50%,-50%) scale(1)}
+.seek:hover .seek-knob,.seek.drag .seek-knob{transform:translate(-50%,-50%) scale(1)}
 .seek-tip{position:absolute;bottom:22px;transform:translateX(-50%);padding:4px 9px;border-radius:8px;
   background:var(--ink-900);color:var(--paper);font-family:var(--font-mono);font-size:.72rem;
   opacity:0;pointer-events:none;transition:opacity .15s;white-space:nowrap;border:1px solid var(--line-2)}
@@ -603,7 +603,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
             <button data-speed="1.25" aria-pressed="false">1.25×</button>
             <button data-speed="1.5" aria-pressed="false">1.5×</button>
           </div>
-          <div class="set-hint">Клавиши <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> или кнопка скорости в плеере.</div>
+          <div class="set-hint">Дублируется кнопкой скорости в плеере.</div>
         </div>
         <div class="set">
           <div class="set-lbl"><b>Шаг перемотки</b><span class="val" id="valSkip">15 с</span></div>
@@ -618,7 +618,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
         <div class="set">
           <div class="set-lbl"><b>Громкость книги</b><span class="val" id="valVol">100%</span></div>
           <input type="range" id="setVol" min="0" max="100" step="1" value="100" aria-label="Громкость книги">
-          <div class="set-hint">Клавиши <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>M</kbd> — без звука.</div>
+          <div class="set-hint">Влияет только на звук книги, не на систему.</div>
         </div>
         <div class="set">
           <div class="set-lbl"><b>Таймер сна</b><span class="val" id="valSleep">выкл</span></div>
@@ -653,32 +653,15 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
             <button data-theme="night" aria-pressed="true">Ночь</button>
             <button data-theme="paper" aria-pressed="false">Бумага</button>
           </div>
-          <div class="set-hint">Клавиша <kbd>T</kbd> переключает тему.</div>
+          <div class="set-hint">Дублируется кнопкой в шапке страницы.</div>
         </div>
       </div>
       <div class="set-actions">
-        <button class="btn sm" id="btnRandom">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-          Случайная глава
-        </button>
-        <button class="btn sm" id="btnExport">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
-          Экспорт прогресса
-        </button>
-        <button class="btn sm" id="btnImport">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg>
-          Импорт
-        </button>
+        <span class="sa-note">Прогресс хранится в этом браузере. Сброс обнулит отметки и позиции во всех шести главах — настройки плеера останутся прежними.</span>
         <button class="btn sm danger" id="btnReset">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
           Сбросить прогресс
         </button>
-        <input type="file" id="fileImport" accept="application/json,.json" hidden>
-      </div>
-      <div class="keys">
-        <span><kbd>Space</kbd> пауза</span><span><kbd>←</kbd><kbd>→</kbd> перемотка</span>
-        <span><kbd>[</kbd><kbd>]</kbd> главы</span><span><kbd>S</kbd> таймер сна</span>
-        <span><kbd>M</kbd> звук</span><span><kbd>T</kbd> тема</span>
       </div>
     </section>
   </div>
@@ -693,7 +676,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
 </footer>
 
 <section class="player" id="player" aria-label="Плеер аудиокниги">
-  <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Позиция воспроизведения"
+  <div class="seek" id="seek" role="progressbar" aria-label="Позиция воспроизведения"
        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 процентов">
     <div class="seek-track"></div><div class="seek-buf" id="seekBuf"></div>
     <div class="seek-fill" id="seekFill"></div><div class="seek-knob" id="seekKnob"></div>
@@ -737,7 +720,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
       </span>
       <button class="speed-btn" id="btnSpeed" title="Скорость: 1× → 1.25× → 1.5×" aria-label="Скорость воспроизведения">1×</button>
       <span class="vol">
-        <button class="icon-btn" id="btnMute" title="Без звука (M)" aria-label="Выключить звук книги">
+        <button class="icon-btn" id="btnMute" title="Без звука" aria-label="Выключить звук книги">
           <svg id="volIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
         </button>
         <input type="range" id="volRange" min="0" max="100" step="1" value="100" aria-label="Громкость">
@@ -960,13 +943,6 @@ function seekBy(d){
   try{audio.currentTime=Math.min(dur-0.4,Math.max(0,audio.currentTime+d));}catch(e){}
   previewTime=0;save(true);paintSeek();sfx('tick');
 }
-function gotoChapter(step){
-  var i=cur?CH.indexOf(cur):-1, n=i+step;
-  if(n<0)n=CH.length-1;
-  if(n>=CH.length)n=0;
-  var c=CH[n],t=getT(c.id);
-  play(c,(t>15&&!isDone(c.id)&&t<c.sec-25)?t:0);
-}
 function save(force){
   if(!cur||!audio.currentTime)return;
   var now=Date.now();
@@ -1068,24 +1044,26 @@ function renderChapters(){
     var playing=isCur&&!audio.paused;
     var status=done?'Прослушано полностью':(st==='progress'?'Продолжить с '+fmt(t):'Начать сначала · '+c.dur);
     return '<article class="chapter'+(isCur?' active':'')+(playing?' playing':'')+(openMenu===c.id?' open':'')+'" data-id="'+c.id+'">'+
-      '<div class="ch-main" role="button" tabindex="0" data-act="play" aria-label="'+esc(c.title+', '+status)+'">'+
-        '<span class="ch-num'+(done?' done':'')+'" style="background:'+c.hue+'">'+
-          (done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>':c.id)+
-        '</span>'+
-        '<span class="ch-info">'+
-          '<span class="ch-title">'+esc(c.title)+'<span class="ch-dur">'+c.dur+'</span></span>'+
-          '<span class="ch-status">'+esc(status)+'</span>'+
-          '<span class="ch-bar"><i style="width:'+pct+'%;background:'+(done?'var(--ok)':c.hue)+'"></i></span>'+
-        '</span>'+
-        (isCur?'<span class="ch-eq"><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i></span>':'')+
-        '<span class="ch-menu" role="button" tabindex="0" data-act="menu" aria-label="Действия с главой" aria-expanded="'+(openMenu===c.id)+'">'+
+      '<div class="ch-row">'+
+        '<button type="button" class="ch-main" data-act="play" aria-label="'+esc(c.title+', '+status)+'">'+
+          '<span class="ch-num'+(done?' done':'')+'" style="background:'+c.hue+'">'+
+            (done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>':c.id)+
+          '</span>'+
+          '<span class="ch-info">'+
+            '<span class="ch-title">'+esc(c.title)+'<span class="ch-dur">'+c.dur+'</span></span>'+
+            '<span class="ch-status">'+esc(status)+'</span>'+
+            '<span class="ch-bar"><i style="width:'+pct+'%;background:'+(done?'var(--ok)':c.hue)+'"></i></span>'+
+          '</span>'+
+          (isCur?'<span class="ch-eq"><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i></span>':'')+
+        '</button>'+
+        '<button type="button" class="ch-menu" data-act="menu" aria-label="Действия с главой" aria-expanded="'+(openMenu===c.id)+'">'+
           '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>'+
-        '</span>'+
+        '</button>'+
       '</div>'+
       '<div class="ch-actions">'+
-        '<button class="btn sm" data-act="fromstart">С начала</button>'+
-        '<button class="btn sm" data-act="toggledone">'+(done?'Снять отметку':'Отметить прослушанной')+'</button>'+
-        '<button class="btn sm" data-act="resetch">Сбросить главу</button>'+
+        '<button type="button" class="btn sm" data-act="fromstart">С начала</button>'+
+        '<button type="button" class="btn sm" data-act="toggledone">'+(done?'Снять отметку':'Отметить прослушанной')+'</button>'+
+        '<button type="button" class="btn sm" data-act="resetch">Сбросить главу</button>'+
       '</div>'+
     '</article>';
   }).join('');
@@ -1351,12 +1329,6 @@ $('upNextBtn').addEventListener('click',function(){
   s.addEventListener('pointercancel',function(){
     dragging=false;s.classList.remove('drag');paintSeek();
   });
-  s.addEventListener('keydown',function(e){
-    if(!cur)return;
-    if(e.key==='ArrowRight'){seekBy(S.skip);e.preventDefault();}
-    if(e.key==='ArrowLeft'){seekBy(-S.skip);e.preventDefault();}
-    if(e.key==='Home'&&audio.src){try{audio.currentTime=0;}catch(err){}previewTime=0;paintSeek();e.preventDefault();}
-  });
 })();
 
 /* ---------- chapters events ---------- */
@@ -1393,11 +1365,6 @@ $('chapters').addEventListener('click',function(e){
     });
   }
 });
-$('chapters').addEventListener('keydown',function(e){
-  if(e.key!=='Enter'&&e.key!==' ')return;
-  var el=e.target.closest('[data-act="play"],[data-act="menu"]');
-  if(el){e.preventDefault();el.click();}
-});
 $('chFilters').addEventListener('click',function(e){
   var b=e.target.closest('.chip');
   if(!b)return;
@@ -1433,53 +1400,6 @@ $('resumeBtn').addEventListener('click',function(){var r=resumeTarget();play(r.c
 $('restartBtn').addEventListener('click',function(){play(CH[0],0);sfx('play');});
 $('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
-$('btnRandom').addEventListener('click',function(){
-  var pool=CH.filter(function(c){return !isDone(c.id);});
-  if(!pool.length)pool=CH;
-  var pick=pool[Math.floor(Math.random()*pool.length)],t=getT(pick.id);
-  play(pick,(t>15&&t<pick.sec-25)?t:0);sfx('play');
-  toast('Случайная глава: '+pick.title,'info',null,2200);
-});
-$('btnExport').addEventListener('click',function(){
-  var data={app:'aa-mini-app',book:'Чак Ч. — Новые очки',version:2,exported:new Date().toISOString(),
-    chapters:CH.map(function(c){return{id:c.id,title:c.title,time:Math.round(getT(c.id)),done:isDone(c.id)};}),
-    settings:S};
-  try{
-    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-    var url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='novye-ochki-progress.json';
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-    setTimeout(function(){URL.revokeObjectURL(url);},1500);
-    toast('Файл прогресса сохранён.','ok');
-  }catch(e){toast('Браузер не дал сохранить файл.','err');}
-});
-$('btnImport').addEventListener('click',function(){$('fileImport').click();});
-$('fileImport').addEventListener('change',function(){
-  var f=this.files&&this.files[0];
-  if(!f)return;
-  var self=this,reader=new FileReader();
-  reader.onload=function(){
-    try{
-      var d=JSON.parse(String(reader.result));
-      if(!d||!Array.isArray(d.chapters))throw new Error('bad');
-      var snap=CH.map(function(c){return{id:c.id,t:getT(c.id),d:isDone(c.id)};});
-      d.chapters.forEach(function(r){
-        var c=chById(Number(r.id));
-        if(!c)return;
-        setT(c.id,Math.max(0,Number(r.time)||0));setDone(c.id,!!r.done);
-      });
-      renderChapters();renderStats();renderResume();
-      toast('Прогресс загружен из файла.','ok',function(){
-        snap.forEach(function(r){setT(r.id,r.t);setDone(r.id,r.d);});
-        renderChapters();renderStats();renderResume();
-      });
-    }catch(e){toast('Файл не похож на экспорт прогресса.','err');}
-    self.value='';
-  };
-  reader.onerror=function(){toast('Не удалось прочитать файл.','err');self.value='';};
-  reader.readAsText(f);
-});
-
 /* ---------- reset dialog ---------- */
 var dlg=$('dlgReset');
 function closeDlg(){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open');}
@@ -1502,28 +1422,6 @@ $('dlgOk').addEventListener('click',function(){
     renderChapters();renderStats();renderResume();
     toast('Прогресс восстановлен.','ok');
   });
-});
-
-/* ---------- keyboard ---------- */
-document.addEventListener('keydown',function(e){
-  var t=e.target;
-  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
-  if(dlg.open)return;
-  var k=e.key;
-  if(k===' '){e.preventDefault();toggle();return;}
-  if(k==='ArrowRight'){e.preventDefault();seekBy(S.skip);return;}
-  if(k==='ArrowLeft'){e.preventDefault();seekBy(-S.skip);return;}
-  if(k==='ArrowUp'){e.preventDefault();S.vol=Math.min(1,S.vol+0.05);S.muted=false;saveS();applyVolUI();return;}
-  if(k==='ArrowDown'){e.preventDefault();S.vol=Math.max(0,S.vol-0.05);S.muted=S.vol===0;saveS();applyVolUI();return;}
-  if(k==='1'||k==='2'||k==='3'){S.speed=SPEEDS[Number(k)-1];saveS();applySpeed();sfx('tick');return;}
-  if(k==='['){gotoChapter(-1);return;}
-  if(k===']'){gotoChapter(1);return;}
-  if(k==='m'||k==='M'||k==='ь'){S.muted=!S.muted;saveS();applyVolUI();return;}
-  if(k==='t'||k==='T'||k==='е'){S.theme=(S.theme==='night')?'paper':'night';saveS();applyTheme();return;}
-  if(k==='s'||k==='S'||k==='ы'){
-    var order=[0,15,30,45,60],i=order.indexOf(Number($('setSleep').value));
-    setSleep(order[(i+1)%order.length]);
-  }
 });
 
 /* ---------- cover fallback ---------- */
