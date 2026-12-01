@@ -11,7 +11,7 @@
 :root{
   --ink-900:#081216; --ink-850:#0A1418; --ink-800:#0E1E24; --ink-750:#122730;
   --ink-700:#17323C; --ink-600:#1E424E;
-  --paper:#F4EBDC; --paper-2:#D6C8B4; --muted:#93A8AF; --muted-2:#6C848C;
+  --paper:#F4EBDC; --paper-2:#D6C8B4;
   --amber:#FFB020; --amber-2:#FF8A3D; --coral:#FF5A4E;
   --cyan:#2FE0C8; --blue:#4C8DFF; --green:#5BE08A; --magenta:#FF4FA3; --orange:#FF7A45;
   --ok:#5BE08A; --warn:#FFB020; --danger:#FF5A4E; --info:#4C8DFF;
@@ -53,8 +53,6 @@ body{
 h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:none}
-a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,176,32,.35)}
-a:hover{border-bottom-color:var(--amber)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;top:8px;left:8px;z-index:200;background:var(--amber);color:#10242B;
@@ -200,10 +198,10 @@ body.playing .cover-shine::after{animation-play-state:running}
   padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--text) 5%,transparent)}
 .seglegend b{width:7px;height:7px;border-radius:2px;display:block}
 .stat-row{display:flex;gap:8px;margin-top:12px}
-.stat-chip{flex:1;text-align:center;padding:9px 6px;border-radius:var(--r-sm);
-  background:var(--surface-2);border:1px solid var(--line)}
+.stat-chip{flex:1;text-align:center;padding:9px 4px;border-radius:var(--r-sm);
+  background:var(--surface-2);border:1px solid var(--line);min-width:0}
 .stat-chip b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums}
-.stat-chip span{font-size:.64rem;color:var(--text-3);letter-spacing:.04em}
+.stat-chip span{font-size:.6rem;color:var(--text-3);letter-spacing:.03em;display:block}
 
 /* ============ RESUME ============ */
 .resume{display:none;position:relative;border-radius:var(--r-lg);padding:2px;
@@ -232,7 +230,7 @@ body.playing .cover-shine::after{animation-play-state:running}
 .btn.danger:hover{background:color-mix(in srgb,var(--danger) 14%,transparent)}
 .btn.sm{padding:8px 13px;font-size:.78rem;border-radius:10px}
 
-/* ============ PANEL HEADS / TOOLBARS ============ */
+/* ============ PANEL HEADS ============ */
 .phead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .phead h2{font-size:1.22rem;display:flex;align-items:center;gap:9px}
 .phead h2 .dot{width:9px;height:9px;border-radius:3px;background:var(--amber);display:block;
@@ -247,18 +245,10 @@ body.playing .cover-shine::after{animation-play-state:running}
 .chip[aria-pressed="true"]{background:linear-gradient(145deg,var(--amber),var(--amber-2));
   color:#10242B;border-color:transparent}
 .chip .n{opacity:.7;font-variant-numeric:tabular-nums;margin-left:4px}
-.field{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);
-  border-radius:11px;padding:0 11px;transition:.18s}
-.field:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 18%,transparent)}
-.field svg{width:15px;height:15px;color:var(--text-3);flex:0 0 15px}
-.field input{background:none;border:none;outline:none;padding:9px 0;font-size:.82rem;width:100%;min-width:0}
-.field input::placeholder{color:var(--text-3)}
 select.sel{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;
   padding:9px 11px;font-size:.8rem;outline:none;transition:.18s;cursor:pointer}
 select.sel:hover{border-color:var(--line-2)}
 select.sel:focus{border-color:var(--amber)}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
-.toolbar .field{flex:1 1 180px}
 
 /* ============ CHAPTERS ============ */
 .chapters{display:flex;flex-direction:column;gap:9px}
@@ -271,8 +261,7 @@ select.sel:focus{border-color:var(--amber)}
 .ch-main{display:flex;align-items:center;gap:13px;padding:13px 14px;width:100%;text-align:left}
 .ch-main:active{transform:scale(.995)}
 .ch-num{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
-  font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;color:#0A1418;position:relative;
-  transition:transform .2s}
+  font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;color:#0A1418;transition:transform .2s}
 .ch-main:hover .ch-num{transform:scale(1.06)}
 .ch-num.done{background:var(--ok)!important}
 .ch-num svg{width:19px;height:19px}
@@ -280,8 +269,8 @@ select.sel:focus{border-color:var(--amber)}
 .ch-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:700;font-size:.95rem}
 .ch-dur{font-size:.7rem;color:var(--text-3);font-weight:500;font-variant-numeric:tabular-nums;
   padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--text) 7%,transparent)}
-.ch-status{font-size:.75rem;color:var(--text-2);margin-top:3px;font-variant-numeric:tabular-nums}
-.ch-bar{height:5px;border-radius:4px;margin-top:7px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.ch-status{display:block;font-size:.75rem;color:var(--text-2);margin-top:3px;font-variant-numeric:tabular-nums}
+.ch-bar{display:block;height:5px;border-radius:4px;margin-top:7px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
 .ch-bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.25,1)}
 .ch-eq{display:flex;align-items:flex-end;gap:2.5px;height:18px;width:20px;flex:0 0 20px}
 .ch-eq i{width:3px;height:4px;border-radius:2px;background:var(--amber);display:block}
@@ -298,30 +287,12 @@ select.sel:focus{border-color:var(--amber)}
 .empty{text-align:center;padding:30px 16px;color:var(--text-3)}
 .empty svg{width:42px;height:42px;opacity:.5;margin-bottom:10px}
 .empty p{margin:0 0 12px;font-size:.86rem}
-
-/* ============ BOOKMARKS ============ */
-.bm-list{display:flex;flex-direction:column;gap:9px;max-height:392px;overflow-y:auto;padding-right:5px}
-.bm{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:var(--r-md);
-  background:var(--surface-2);border:1px solid var(--line);transition:.18s}
-.bm:hover{border-color:var(--line-2)}
-.bm-time{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;
-  font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:#0A1418;transition:.18s}
-.bm-time:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.bm-body{flex:1;min-width:0}
-.bm-ch{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:700}
-.bm-note{font-size:.87rem;margin-top:3px;word-break:break-word}
-.bm-note.empty-note{color:var(--text-3);font-style:italic}
-.bm-date{font-size:.68rem;color:var(--text-3);margin-top:4px}
-.bm-acts{display:flex;gap:4px;flex:0 0 auto}
-.bm-acts button{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
-  color:var(--text-3);border:1px solid transparent;transition:.18s}
-.bm-acts button:hover{background:var(--surface-3);color:var(--text);border-color:var(--line)}
-.bm-acts button.del:hover{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
-.bm-acts svg{width:15px;height:15px}
-.bm-edit{width:100%;margin-top:6px;background:var(--surface);border:1px solid var(--line-2);
-  border-radius:10px;padding:9px 11px;font-size:.85rem;resize:vertical;min-height:62px;outline:none}
-.bm-edit:focus{border-color:var(--amber)}
-.bm-edit-row{display:flex;gap:7px;margin-top:8px}
+.upnext{display:flex;align-items:center;gap:9px;margin-top:14px;padding:11px 13px;border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--cyan) 9%,var(--surface-2));
+  border:1px solid color-mix(in srgb,var(--cyan) 26%,transparent);font-size:.8rem;color:var(--text-2)}
+.upnext svg{width:16px;height:16px;color:var(--cyan);flex:0 0 16px}
+.upnext b{color:var(--text)}
+.upnext .spacer{flex:1}
 
 /* ============ SETTINGS ============ */
 .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px}
@@ -398,15 +369,12 @@ kbd{font-family:var(--font-mono);font-size:.66rem;padding:2px 6px;border-radius:
 .p-eq{display:flex;align-items:flex-end;gap:2px;height:26px;width:44px;flex:0 0 44px}
 .p-eq i{flex:1;height:3px;border-radius:2px;background:var(--amber);display:block;transition:height .09s linear}
 @media(max-width:640px){.p-eq{display:none}}
-.p-transport{display:flex;align-items:center;gap:9px;flex:0 0 auto;margin:0 auto}
-.t-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;
+.p-transport{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin:0 auto}
+.t-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
   background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);transition:.16s}
-.t-btn:hover{background:var(--surface-3);color:var(--text);transform:translateY(-1px)}
+.t-btn:hover{background:var(--surface-3);color:var(--text);border-color:var(--line-2);transform:translateY(-1px)}
 .t-btn:active{transform:scale(.92)}
-.t-btn svg{width:19px;height:19px}
-.t-btn .n{position:absolute;font-size:.56rem;font-weight:800;font-family:var(--font-mono);
-  bottom:7px;left:0;right:0;text-align:center;color:var(--text-3)}
-.t-btn.skipb svg{margin-top:-5px}
+.t-btn svg{width:28px;height:28px;display:block}
 .t-play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(145deg,var(--amber),var(--coral));color:#0A1418;border:none;
   box-shadow:0 8px 26px rgba(255,138,61,.4);transition:.16s;position:relative}
@@ -419,7 +387,7 @@ kbd{font-family:var(--font-mono);font-size:.66rem;padding:2px 6px;border-radius:
 body.playing .t-play .ico-play{display:none}
 body.playing .t-play .ico-pause{display:block}
 .p-tools{display:flex;align-items:center;gap:8px;flex:0 1 auto;flex-wrap:wrap}
-.speed-btn{min-width:60px;height:38px;padding:0 13px;border-radius:99px;font-weight:800;font-size:.83rem;
+.speed-btn{min-width:62px;height:38px;padding:0 14px;border-radius:99px;font-weight:800;font-size:.83rem;
   background:var(--surface-2);border:1px solid var(--line-2);color:var(--amber);
   font-variant-numeric:tabular-nums;transition:.16s}
 .speed-btn:hover{background:var(--surface-3);transform:translateY(-1px)}
@@ -443,12 +411,13 @@ body.playing .t-play .ico-pause{display:block}
   .p-transport{order:2;margin:0}
   .p-tools{order:3;margin-left:auto}
   .vol{display:none}
-  .t-btn{width:40px;height:40px}
-  .t-play{width:52px;height:52px}
+  .t-btn{width:44px;height:44px}
+  .t-btn svg{width:26px;height:26px}
+  .t-play{width:54px;height:54px}
 }
 @media(max-width:400px){
-  .p-tools .bm-add{display:none}
-  .speed-btn{min-width:52px;padding:0 10px}
+  .p-transport{gap:8px}
+  .speed-btn{min-width:54px;padding:0 11px}
 }
 
 /* ============ TOASTS / DIALOG ============ */
@@ -572,9 +541,9 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
       <div class="segbar" id="segBar" role="img" aria-label="Прогресс по главам"></div>
       <div class="seglegend" id="segLegend"></div>
       <div class="stat-row">
-        <div class="stat-chip"><b id="statDone">0</b><span>ИЗ 6 ГЛАВ</span></div>
+        <div class="stat-chip"><b id="statDone">0</b><span>ГЛАВ ГОТОВО</span></div>
         <div class="stat-chip"><b id="statTime">0м</b><span>ПРОСЛУШАНО</span></div>
-        <div class="stat-chip"><b id="statBm">0</b><span>ЗАКЛАДОК</span></div>
+        <div class="stat-chip"><b id="statCur">1</b><span>СЕЙЧАС ГЛАВА</span></div>
       </div>
     </section>
   </aside>
@@ -608,39 +577,23 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
         </select>
       </div>
       <div class="chips" id="chFilters" style="margin-bottom:14px">
-        <button class="chip" data-filter="all" aria-pressed="true">Все<span class="n" data-c="all">6</span></button>
-        <button class="chip" data-filter="progress" aria-pressed="false">Слушаю<span class="n" data-c="progress">0</span></button>
-        <button class="chip" data-filter="new" aria-pressed="false">Не начаты<span class="n" data-c="new">6</span></button>
-        <button class="chip" data-filter="done" aria-pressed="false">Прослушаны<span class="n" data-c="done">0</span></button>
+        <button class="chip" data-filter="all" aria-pressed="true">Все<span class="n">6</span></button>
+        <button class="chip" data-filter="progress" aria-pressed="false">Слушаю<span class="n">0</span></button>
+        <button class="chip" data-filter="new" aria-pressed="false">Не начаты<span class="n">6</span></button>
+        <button class="chip" data-filter="done" aria-pressed="false">Прослушаны<span class="n">0</span></button>
       </div>
       <div class="chapters" id="chapters"></div>
+      <div class="upnext" id="upNext">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/>
+        </svg>
+        <span>Далее: <b id="upNextTitle">Глава 2</b></span>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" id="upNextBtn">Включить</button>
+      </div>
     </section>
 
     <section class="card pad reveal" style="--d:300ms">
-      <div class="phead">
-        <h2><span class="dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span>Закладки</h2>
-        <span class="count" id="bmCount">0</span>
-        <span class="spacer"></span>
-        <button class="btn sm primary" id="bmAddTop">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          Отметить место
-        </button>
-      </div>
-      <div class="toolbar">
-        <label class="field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="bmSearch" placeholder="Поиск по заметкам и главам" aria-label="Поиск по закладкам">
-        </label>
-        <select class="sel" id="bmSort" aria-label="Сортировка закладок">
-          <option value="book">По ходу книги</option>
-          <option value="new">Сначала новые</option>
-          <option value="old">Сначала старые</option>
-        </select>
-      </div>
-      <div class="bm-list" id="bmList"></div>
-    </section>
-
-    <section class="card pad reveal" style="--d:360ms">
       <div class="phead">
         <h2><span class="dot" style="background:var(--magenta);box-shadow:0 0 10px var(--magenta)"></span>Настройки прослушивания</h2>
         <span class="spacer"></span>
@@ -664,7 +617,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
               <option value="15" selected>15 секунд</option><option value="30">30 секунд</option><option value="60">60 секунд</option>
             </select>
           </div>
-          <div class="set-hint">Меняет кнопки −/+ в плеере мгновенно.</div>
+          <div class="set-hint">Число внутри кнопок перемотки меняется сразу.</div>
         </div>
         <div class="set">
           <div class="set-lbl"><b>Громкость книги</b><span class="val" id="valVol">100%</span></div>
@@ -728,8 +681,8 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
       </div>
       <div class="keys">
         <span><kbd>Space</kbd> пауза</span><span><kbd>←</kbd><kbd>→</kbd> перемотка</span>
-        <span><kbd>[</kbd><kbd>]</kbd> главы</span><span><kbd>B</kbd> закладка</span>
-        <span><kbd>S</kbd> таймер сна</span><span><kbd>M</kbd> звук</span><span><kbd>T</kbd> тема</span>
+        <span><kbd>[</kbd><kbd>]</kbd> главы</span><span><kbd>S</kbd> таймер сна</span>
+        <span><kbd>M</kbd> звук</span><span><kbd>T</kbd> тема</span>
       </div>
     </section>
   </div>
@@ -737,7 +690,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
 </div>
 
 <footer class="foot">
-  <span>Прогресс и закладки хранятся только на этом устройстве.</span>
+  <span>Прогресс прослушивания хранится только на этом устройстве.</span>
   <span class="spacer"></span>
   <span>Бот «Анонимные Зависимые России и СНГ»</span>
   <button class="btn sm ghost" id="toTop">Наверх ↑</button>
@@ -760,17 +713,25 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
       <span class="p-eq" id="pEq" aria-hidden="true"></span>
     </div>
     <div class="p-transport">
-      <button class="t-btn skipb" id="btnBack" title="Назад на 15 секунд" aria-label="Назад на 15 секунд">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 4 9l7 5V4z"/><path d="M20 9a8 8 0 0 0-8 8"/></svg>
-        <span class="n" id="backN">15</span>
+      <button class="t-btn" id="btnBack" title="Назад на 15 секунд" aria-label="Назад на 15 секунд">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4.2A7.8 7.8 0 1 0 18.1 6.9"/>
+          <path d="M12.4 1.5 8.2 4.3l4.2 2.8z" fill="currentColor" stroke="none"/>
+          <text id="backNum" x="12" y="15.3" text-anchor="middle" font-size="8.4" font-weight="700"
+            font-family="ui-monospace,Menlo,Consolas,monospace" fill="currentColor" stroke="none">15</text>
+        </svg>
       </button>
       <button class="t-play" id="btnPlay" aria-label="Воспроизвести">
         <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
       </button>
-      <button class="t-btn skipb" id="btnFwd" title="Вперёд на 15 секунд" aria-label="Вперёд на 15 секунд">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 4 7 5-7 5V4z"/><path d="M4 9a8 8 0 0 1 8 8"/></svg>
-        <span class="n" id="fwdN">15</span>
+      <button class="t-btn" id="btnFwd" title="Вперёд на 15 секунд" aria-label="Вперёд на 15 секунд">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4.2A7.8 7.8 0 1 1 5.9 6.9"/>
+          <path d="M11.6 1.5 15.8 4.3l-4.2 2.8z" fill="currentColor" stroke="none"/>
+          <text id="fwdNum" x="12" y="15.3" text-anchor="middle" font-size="8.4" font-weight="700"
+            font-family="ui-monospace,Menlo,Consolas,monospace" fill="currentColor" stroke="none">15</text>
+        </svg>
       </button>
     </div>
     <div class="p-tools">
@@ -779,9 +740,6 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
         <span id="sleepLeft">30:00</span>
       </span>
       <button class="speed-btn" id="btnSpeed" title="Скорость: 1× → 1.25× → 1.5×" aria-label="Скорость воспроизведения">1×</button>
-      <button class="icon-btn bm-add" id="bmAddPlayer" title="Закладка на текущем месте (B)" aria-label="Добавить закладку">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21V3z"/><path d="M12 7v6M9 10h6"/></svg>
-      </button>
       <span class="vol">
         <button class="icon-btn" id="btnMute" title="Без звука (M)" aria-label="Выключить звук книги">
           <svg id="volIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -803,7 +761,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
 <dialog id="dlgReset" aria-labelledby="dlgTitle">
   <div class="dlg">
     <h3 id="dlgTitle">Сбросить прогресс?</h3>
-    <p>Отметки о прослушанном и позиции во всех шести главах будут очищены. Закладки останутся на месте. Действие можно отменить сразу после сброса.</p>
+    <p>Отметки о прослушанном и позиции во всех шести главах будут очищены. Настройки плеера останутся прежними. Действие можно отменить сразу после сброса.</p>
     <div class="dlg-row">
       <button class="btn" id="dlgCancel">Отмена</button>
       <button class="btn danger" id="dlgOk">Сбросить</button>
@@ -830,7 +788,7 @@ var CH=[
 ];
 var TOTAL=CH.reduce(function(s,c){return s+c.sec;},0);
 var SPEEDS=[1,1.25,1.5];
-var SKEY='aa_settings_v1', BKEY='aa_bookmarks_v1', SEED='aa_seeded_v1';
+var SKEY='aa_settings_v2';
 
 /* ---------- storage ---------- */
 var mem={}, storageOK=true;
@@ -850,7 +808,7 @@ function setDone(id,v){if(v)wr(dKey(id),'1');else rm(dKey(id));}
 /* ---------- state ---------- */
 var S={speed:1,skip:15,auto:true,mark:true,vol:1,muted:false,theme:'night',scale:100,ui:true};
 (function loadS(){
-  var s=jget(SKEY,{});
+  var s=jget(SKEY,jget('aa_settings_v1',{}));
   if(SPEEDS.indexOf(Number(s.speed))>=0)S.speed=Number(s.speed);
   if([5,10,15,30,60].indexOf(Number(s.skip))>=0)S.skip=Number(s.skip);
   if(typeof s.auto==='boolean')S.auto=s.auto;
@@ -864,19 +822,6 @@ var S={speed:1,skip:15,auto:true,mark:true,vol:1,muted:false,theme:'night',scale
 function saveS(){jset(SKEY,S);}
 
 var cur=null, previewTime=0, openMenu=null, filter='all', sortCh='order';
-var bmSort='book', bmQuery='', editing=null, draft='';
-var bookmarks=jget(BKEY,null);
-if(!Array.isArray(bookmarks)){
-  bookmarks=[];
-  if(rd(SEED,'0')!=='1'){
-    bookmarks=[
-      {id:'b'+Date.now()+'a',ch:1,t:760,note:'Вернуться к этому месту после встречи.',ts:Date.now()-172800000},
-      {id:'b'+Date.now()+'b',ch:3,t:1425,note:'Обсудить с куратором на созвоне.',ts:Date.now()-86400000}
-    ];
-    wr(SEED,'1');jset(BKEY,bookmarks);
-  }
-}
-function saveB(){jset(BKEY,bookmarks);}
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
@@ -894,13 +839,6 @@ function human(s){
   if(h&&m)return h+' ч '+m+' мин'; if(h)return h+' ч'; return m+' мин';
 }
 function shortDur(s){var h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?h+'ч '+m+'м':m+'м';}
-function dateLabel(ts){
-  var d=new Date(ts),n=new Date();
-  if(d.toDateString()===n.toDateString())
-    return 'сегодня, '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-  var mo=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
-  return d.getDate()+' '+mo[d.getMonth()];
-}
 function chById(id){for(var i=0;i<CH.length;i++)if(CH[i].id===id)return CH[i];return null;}
 function listenedOf(c){return isDone(c.id)?c.sec:Math.min(getT(c.id),c.sec);}
 function totalListened(){return CH.reduce(function(s,c){return s+listenedOf(c);},0);}
@@ -969,6 +907,12 @@ function toast(msg,kind,undo,ms){
 var audio=$('audio'), loadToken=0, lastSave=0, sleepEnd=0, pendingStart=0;
 function applyVol(){audio.volume=S.muted?0:S.vol;audio.muted=S.muted;}
 function applyRate(){try{audio.playbackRate=S.speed;}catch(e){}}
+function curDur(){return (isFinite(audio.duration)&&audio.duration>0)?audio.duration:(cur?cur.sec:0);}
+function displayTime(){
+  var t=audio.currentTime||0;
+  if(t<=0&&previewTime>0&&audio.paused)return previewTime;
+  return t;
+}
 
 function play(ch,start){
   if(!ch)return;
@@ -986,7 +930,7 @@ function play(ch,start){
     var onMeta=function(){
       audio.removeEventListener('loadedmetadata',onMeta);
       if(my!==loadToken)return;
-      var d=(isFinite(audio.duration)&&audio.duration>0)?audio.duration:ch.sec;
+      var d=curDur();
       $('pDur').textContent=fmt(d);
       if(pendingStart>0&&pendingStart<d-3){try{audio.currentTime=pendingStart;}catch(e){}}
       applyRate();applyVol();paintSeek();
@@ -1000,7 +944,7 @@ function play(ch,start){
   var p=audio.play();
   if(p&&p.catch)p.catch(function(){document.body.classList.remove('playing');});
   wr('last_chapter',String(ch.id));
-  renderChapters();renderResume();paintSeek();
+  renderChapters();renderResume();renderStats();paintSeek();
   say('Воспроизводится '+ch.title);
 }
 function toggle(){
@@ -1018,7 +962,7 @@ function seekBy(d){
   if(!cur||!audio.src)return;
   var dur=curDur();
   try{audio.currentTime=Math.min(dur-0.4,Math.max(0,audio.currentTime+d));}catch(e){}
-  save(true);paintSeek();sfx('tick');
+  previewTime=0;save(true);paintSeek();sfx('tick');
 }
 function gotoChapter(step){
   var i=cur?CH.indexOf(cur):-1, n=i+step;
@@ -1058,7 +1002,7 @@ function renderStats(){
   $('coverProg').setAttribute('stroke-dashoffset',String(829.4*(1-pct/100)));
   $('statDone').textContent=CH.filter(function(c){return isDone(c.id);}).length;
   $('statTime').textContent=shortDur(L);
-  $('statBm').textContent=bookmarks.length;
+  $('statCur').textContent=cur?cur.id:'—';
 
   var bar=$('segBar'),leg=$('segLegend');
   if(!bar.children.length){
@@ -1079,7 +1023,7 @@ function renderStats(){
   });
 }
 
-/* ---------- render: resume ---------- */
+/* ---------- render: resume + up next ---------- */
 function renderResume(){
   var r=resumeTarget(),box=$('resume');
   var any=CH.some(function(c){return stateOf(c)!=='new';});
@@ -1090,6 +1034,16 @@ function renderResume(){
       ? 'вы остановились на '+fmt(r.t)+' из '+r.ch.dur
       : 'следующая непрослушанная глава · '+r.ch.dur;
   }else box.classList.remove('on');
+
+  var next=cur?chById(cur.id+1):CH[1];
+  var wrap=$('upNext');
+  if(next){
+    wrap.style.display='';
+    $('upNextTitle').textContent=next.title+' · '+next.dur;
+    $('upNextBtn').dataset.id=next.id;
+  }else{
+    wrap.style.display='none';
+  }
 }
 
 /* ---------- render: chapters ---------- */
@@ -1138,92 +1092,12 @@ function renderChapters(){
         '<button class="btn sm" data-act="fromstart">С начала</button>'+
         '<button class="btn sm" data-act="toggledone">'+(done?'Снять отметку':'Отметить прослушанной')+'</button>'+
         '<button class="btn sm" data-act="resetch">Сбросить главу</button>'+
-        '<button class="btn sm" data-act="bmhere">Закладка здесь</button>'+
       '</div>'+
     '</article>';
   }).join('');
 }
 
-/* ---------- render: bookmarks ---------- */
-function renderBookmarks(){
-  $('bmCount').textContent=bookmarks.length;
-  var q=bmQuery.trim().toLowerCase();
-  var list=bookmarks.filter(function(b){
-    if(!q)return true;
-    var c=chById(b.ch);
-    return (b.note||'').toLowerCase().indexOf(q)>=0||(c&&c.title.toLowerCase().indexOf(q)>=0);
-  });
-  list=list.slice().sort(function(a,b){
-    if(bmSort==='new')return b.ts-a.ts;
-    if(bmSort==='old')return a.ts-b.ts;
-    return (a.ch-b.ch)||(a.t-b.t);
-  });
-  var box=$('bmList');
-  if(!list.length){
-    box.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21V3z"/></svg>'+
-      '<p>'+(bookmarks.length?'Ничего не найдено по запросу «'+esc(bmQuery)+'».':'Закладок пока нет. Отметьте важное место в аудио — вернётесь к нему в один клик.')+'</p>'+
-      (bookmarks.length?'<button class="btn sm" data-act="clearq">Сбросить поиск</button>':'<button class="btn sm primary" data-act="addbm">Отметить текущее место</button>')+'</div>';
-    return;
-  }
-  box.innerHTML=list.map(function(b){
-    var c=chById(b.ch)||CH[0];
-    if(editing===b.id){
-      return '<div class="bm" data-id="'+b.id+'">'+
-        '<button class="bm-time" data-act="jump" style="background:'+c.hue+'">'+fmt(b.t)+'</button>'+
-        '<div class="bm-body"><div class="bm-ch">'+esc(c.title)+'</div>'+
-        '<textarea class="bm-edit" id="bmEdit" maxlength="240" placeholder="Что важно в этом месте?">'+esc(draft)+'</textarea>'+
-        '<div class="bm-edit-row"><button class="btn sm primary" data-act="save">Сохранить</button>'+
-        '<button class="btn sm" data-act="cancel">Отмена</button></div></div></div>';
-    }
-    return '<div class="bm" data-id="'+b.id+'">'+
-      '<button class="bm-time" data-act="jump" style="background:'+c.hue+'" title="Перейти к '+fmt(b.t)+'">'+fmt(b.t)+'</button>'+
-      '<div class="bm-body"><div class="bm-ch">'+esc(c.title)+'</div>'+
-      '<div class="bm-note'+(b.note?'':' empty-note')+'">'+esc(b.note||'Без заметки — нажмите карандаш, чтобы добавить')+'</div>'+
-      '<div class="bm-date">'+dateLabel(b.ts)+'</div></div>'+
-      '<div class="bm-acts">'+
-        '<button data-act="edit" title="Изменить заметку" aria-label="Изменить заметку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m14 6 4 4"/></svg></button>'+
-        '<button class="del" data-act="del" title="Удалить" aria-label="Удалить закладку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>'+
-      '</div></div>';
-  }).join('');
-  if(editing){
-    var ta=$('bmEdit');
-    if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}
-  }
-}
-function addBookmark(chId,time){
-  if(!cur&&!chId){toast('Сначала включите главу — тогда отметим место.','info');return;}
-  var id=chId||(cur&&cur.id);
-  var t=(typeof time==='number')?time:(audio.currentTime||previewTime||0);
-  var b={id:'b'+Date.now()+Math.random().toString(36).slice(2,6),ch:id,t:Math.floor(Math.max(0,t)),note:'',ts:Date.now()};
-  bookmarks.push(b);saveB();
-  editing=b.id;draft='';bmQuery='';$('bmSearch').value='';
-  renderBookmarks();renderStats();sfx('mark');
-  say('Закладка добавлена на '+fmt(b.t));
-  $('bmList').scrollTop=0;
-}
-function delBookmark(id){
-  var idx=-1;
-  for(var i=0;i<bookmarks.length;i++)if(bookmarks[i].id===id)idx=i;
-  if(idx<0)return;
-  var removed=bookmarks[idx];
-  bookmarks.splice(idx,1);saveB();
-  if(editing===id){editing=null;draft='';}
-  renderBookmarks();renderStats();sfx('del');
-  toast('Закладка удалена.','warn',function(){
-    bookmarks.splice(Math.min(idx,bookmarks.length),0,removed);saveB();
-    renderBookmarks();renderStats();toast('Закладка восстановлена.','ok');
-  });
-}
-
 /* ---------- player paint ---------- */
-function curDur(){
-  return (isFinite(audio.duration)&&audio.duration>0)?audio.duration:(cur?cur.sec:0);
-}
-function displayTime(){
-  var t=audio.currentTime||0;
-  if(t<=0&&previewTime>0&&audio.paused)return previewTime;
-  return t;
-}
 function paintSeek(){
   var d=curDur(),t=displayTime(),p=d?Math.min(1,t/d):0;
   $('seekFill').style.width=(p*100)+'%';
@@ -1233,9 +1107,7 @@ function paintSeek(){
   var s=$('seek');
   s.setAttribute('aria-valuenow',String(Math.round(p*100)));
   s.setAttribute('aria-valuetext',fmt(t)+' из '+fmt(d));
-  if(cur){
-    $('topLive').textContent=(audio.paused?'Пауза · ':'Играет · ')+cur.title+' · '+fmt(t);
-  }
+  if(cur)$('topLive').textContent=(audio.paused?'Пауза · ':'Играет · ')+cur.title+' · '+fmt(t);
   try{
     if(audio.buffered&&audio.buffered.length&&d){
       $('seekBuf').style.width=Math.min(100,(audio.buffered.end(audio.buffered.length-1)/d)*100)+'%';
@@ -1285,7 +1157,7 @@ document.addEventListener('visibilitychange',function(){
 
 /* ---------- settings apply ---------- */
 function rangeFill(el){
-  var min=+el.min,max=+el.max,v=+el.value;
+  var min=Number(el.min),max=Number(el.max),v=Number(el.value);
   el.style.setProperty('--fill',((v-min)/(max-min)*100)+'%');
 }
 function applyTheme(){
@@ -1308,7 +1180,8 @@ function applySpeed(){
   for(var i=0;i<btns.length;i++)btns[i].setAttribute('aria-pressed',String(Number(btns[i].dataset.speed)===S.speed));
 }
 function applySkip(){
-  $('backN').textContent=S.skip;$('fwdN').textContent=S.skip;
+  $('backNum').textContent=String(S.skip);
+  $('fwdNum').textContent=String(S.skip);
   $('valSkip').textContent=S.skip+' с';
   $('btnBack').title='Назад на '+S.skip+' секунд';
   $('btnBack').setAttribute('aria-label','Назад на '+S.skip+' секунд');
@@ -1392,7 +1265,7 @@ audio.addEventListener('ended',function(){
     toast(finished.title+' завершена — включаем '+next.title.toLowerCase()+'.','ok');
     play(next,0);
   }else{
-    renderChapters();
+    renderChapters();paintSeek();
     toast(next?(finished.title+' завершена. Автопереход выключен.'):'Книга прослушана полностью. Поздравляем!','ok');
   }
 });
@@ -1433,10 +1306,14 @@ $('btnSpeed').addEventListener('click',function(){
 });
 $('btnMute').addEventListener('click',function(){S.muted=!S.muted;saveS();applyVolUI();sfx('tick');});
 $('volRange').addEventListener('input',function(){
-  S.vol=(+this.value)/100;S.muted=S.vol===0;saveS();applyVolUI();
+  S.vol=Number(this.value)/100;S.muted=S.vol===0;saveS();applyVolUI();
 });
-$('bmAddPlayer').addEventListener('click',function(){addBookmark();});
-$('bmAddTop').addEventListener('click',function(){addBookmark();});
+$('upNextBtn').addEventListener('click',function(){
+  var c=chById(Number(this.dataset.id));
+  if(!c)return;
+  var t=getT(c.id);
+  play(c,(t>15&&!isDone(c.id)&&t<c.sec-25)?t:0);sfx('play');
+});
 
 /* ---------- seek interaction ---------- */
 (function(){
@@ -1520,11 +1397,6 @@ $('chapters').addEventListener('click',function(e){
     toast('Прогресс главы сброшен.','warn',function(){
       setT(id,pT);setDone(id,pD);renderChapters();renderStats();renderResume();
     });
-    return;
-  }
-  if(act==='bmhere'){
-    var t2=(cur&&cur.id===id)?(audio.currentTime||getT(id)):getT(id);
-    addBookmark(id,t2);openMenu=null;renderChapters();
   }
 });
 $('chapters').addEventListener('keydown',function(e){
@@ -1539,47 +1411,6 @@ $('chFilters').addEventListener('click',function(e){
 });
 $('chSort').addEventListener('change',function(){sortCh=this.value;renderChapters();});
 
-/* ---------- bookmarks events ---------- */
-$('bmList').addEventListener('click',function(e){
-  if(e.target.closest('[data-act="clearq"]')){bmQuery='';$('bmSearch').value='';renderBookmarks();return;}
-  if(e.target.closest('[data-act="addbm"]')){addBookmark();return;}
-  var row=e.target.closest('.bm');
-  if(!row)return;
-  var id=row.dataset.id,b=null;
-  for(var i=0;i<bookmarks.length;i++)if(bookmarks[i].id===id)b=bookmarks[i];
-  if(!b)return;
-  var el=e.target.closest('[data-act]');
-  if(!el)return;
-  var act=el.dataset.act;
-  if(act==='jump'){
-    var c=chById(b.ch);
-    play(c,b.t);sfx('play');
-    toast('Переход к '+fmt(b.t)+' · '+c.title,'info',null,2200);
-    return;
-  }
-  if(act==='edit'){editing=id;draft=b.note||'';renderBookmarks();return;}
-  if(act==='del'){delBookmark(id);return;}
-  if(act==='cancel'){editing=null;draft='';renderBookmarks();return;}
-  if(act==='save'){
-    var ta=$('bmEdit');
-    b.note=(ta?ta.value:draft).trim().slice(0,240);
-    saveB();editing=null;draft='';renderBookmarks();sfx('mark');
-    toast('Заметка сохранена.','ok',null,2000);
-  }
-});
-$('bmList').addEventListener('input',function(e){if(e.target.id==='bmEdit')draft=e.target.value;});
-$('bmList').addEventListener('keydown',function(e){
-  if(e.target.id!=='bmEdit')return;
-  if(e.key==='Escape'){editing=null;draft='';renderBookmarks();}
-  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){
-    var b=$('bmList').querySelector('[data-act="save"]');
-    if(b)b.click();
-  }
-  e.stopPropagation();
-});
-$('bmSearch').addEventListener('input',function(){bmQuery=this.value;renderBookmarks();});
-$('bmSort').addEventListener('change',function(){bmSort=this.value;renderBookmarks();});
-
 /* ---------- settings events ---------- */
 $('setSpeed').addEventListener('click',function(e){
   var b=e.target.closest('button');
@@ -1587,7 +1418,7 @@ $('setSpeed').addEventListener('click',function(e){
   S.speed=Number(b.dataset.speed);saveS();applySpeed();sfx('tick');
 });
 $('setSkip').addEventListener('change',function(){S.skip=Number(this.value);saveS();applySkip();sfx('tick');});
-$('setVol').addEventListener('input',function(){S.vol=(+this.value)/100;S.muted=S.vol===0;saveS();applyVolUI();});
+$('setVol').addEventListener('input',function(){S.vol=Number(this.value)/100;S.muted=S.vol===0;saveS();applyVolUI();});
 $('setSleep').addEventListener('change',function(){setSleep(this.value);});
 $('swAuto').addEventListener('click',function(){S.auto=!S.auto;saveS();applySwitches();sfx('tick');});
 $('swMark').addEventListener('click',function(){S.mark=!S.mark;saveS();applySwitches();sfx('tick');});
@@ -1617,9 +1448,9 @@ $('btnRandom').addEventListener('click',function(){
   toast('Случайная глава: '+pick.title,'info',null,2200);
 });
 $('btnExport').addEventListener('click',function(){
-  var data={app:'aa-mini-app',book:'Чак Ч. — Новые очки',version:1,exported:new Date().toISOString(),
+  var data={app:'aa-mini-app',book:'Чак Ч. — Новые очки',version:2,exported:new Date().toISOString(),
     chapters:CH.map(function(c){return{id:c.id,title:c.title,time:Math.round(getT(c.id)),done:isDone(c.id)};}),
-    bookmarks:bookmarks,settings:S};
+    settings:S};
   try{
     var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     var url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -1638,24 +1469,16 @@ $('fileImport').addEventListener('change',function(){
     try{
       var d=JSON.parse(String(reader.result));
       if(!d||!Array.isArray(d.chapters))throw new Error('bad');
-      var snap={ch:CH.map(function(c){return{id:c.id,t:getT(c.id),d:isDone(c.id)};}),bm:bookmarks.slice()};
+      var snap=CH.map(function(c){return{id:c.id,t:getT(c.id),d:isDone(c.id)};});
       d.chapters.forEach(function(r){
         var c=chById(Number(r.id));
         if(!c)return;
         setT(c.id,Math.max(0,Number(r.time)||0));setDone(c.id,!!r.done);
       });
-      if(Array.isArray(d.bookmarks)){
-        bookmarks=d.bookmarks.filter(function(b){return b&&chById(Number(b.ch));}).map(function(b){
-          return{id:String(b.id||('b'+Math.random())),ch:Number(b.ch),t:Math.max(0,Number(b.t)||0),
-            note:String(b.note||'').slice(0,240),ts:Number(b.ts)||Date.now()};
-        });
-        saveB();
-      }
-      renderChapters();renderStats();renderResume();renderBookmarks();
+      renderChapters();renderStats();renderResume();
       toast('Прогресс загружен из файла.','ok',function(){
-        snap.ch.forEach(function(r){setT(r.id,r.t);setDone(r.id,r.d);});
-        bookmarks=snap.bm;saveB();
-        renderChapters();renderStats();renderResume();renderBookmarks();
+        snap.forEach(function(r){setT(r.id,r.t);setDone(r.id,r.d);});
+        renderChapters();renderStats();renderResume();
       });
     }catch(e){toast('Файл не похож на экспорт прогресса.','err');}
     self.value='';
@@ -1680,7 +1503,7 @@ $('dlgOk').addEventListener('click',function(){
   previewTime=0;
   closeDlg();
   renderChapters();renderStats();renderResume();paintSeek();sfx('del');
-  toast('Прогресс очищен. Закладки сохранены.','warn',function(){
+  toast('Прогресс очищен.','warn',function(){
     snap.forEach(function(r){setT(r.id,r.t);setDone(r.id,r.d);});
     wr('last_chapter',last);
     renderChapters();renderStats();renderResume();
@@ -1703,7 +1526,6 @@ document.addEventListener('keydown',function(e){
   if(k==='['){gotoChapter(-1);return;}
   if(k===']'){gotoChapter(1);return;}
   if(k==='m'||k==='M'||k==='ь'){S.muted=!S.muted;saveS();applyVolUI();return;}
-  if(k==='b'||k==='B'||k==='и'){addBookmark();return;}
   if(k==='t'||k==='T'||k==='е'){S.theme=(S.theme==='night')?'paper':'night';saveS();applyTheme();return;}
   if(k==='s'||k==='S'||k==='ы'){
     var order=[0,15,30,45,60],i=order.indexOf(Number($('setSleep').value));
@@ -1741,7 +1563,7 @@ applyTheme();applySpeed();applySkip();applyVolUI();applyScale();applySwitches();
   $('pTitle').textContent=r.ch.title+' · Чак Ч.';
   $('topLive').textContent='Готово к прослушиванию · '+r.ch.title;
 })();
-renderChapters();renderStats();renderResume();renderBookmarks();paintSeek();
+renderChapters();renderStats();renderResume();paintSeek();
 if(!storageOK){
   setTimeout(function(){
     toast('Браузер запретил локальное хранилище — прогресс сохранится только до закрытия вкладки.','warn',null,7000);
