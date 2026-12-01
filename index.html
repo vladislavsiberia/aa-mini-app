@@ -231,12 +231,12 @@ body.playing .cover-shine::after{animation-play-state:running}
 .btn.sm{padding:8px 13px;font-size:.78rem;border-radius:10px}
 
 /* ============ PANEL HEADS ============ */
-.phead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .phead h2{font-size:1.22rem;display:flex;align-items:center;gap:9px}
 .phead h2 .dot{width:9px;height:9px;border-radius:3px;background:var(--amber);display:block;
   box-shadow:0 0 10px var(--amber)}
-.phead .count{font-size:.72rem;color:var(--text-3);padding:3px 9px;border-radius:99px;
-  background:var(--surface-2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.phead .count{font-size:.72rem;color:var(--text-3);padding:4px 10px;border-radius:99px;
+  background:var(--surface-2);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
 .phead .spacer{flex:1}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{padding:7px 13px;border-radius:99px;font-size:.76rem;font-weight:600;
@@ -570,11 +570,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
         <h2><span class="dot"></span>Главы</h2>
         <span class="count" id="chCount">6</span>
         <span class="spacer"></span>
-        <select class="sel" id="chSort" aria-label="Сортировка глав">
-          <option value="order">По порядку</option>
-          <option value="left">Сначала короткие остатки</option>
-          <option value="dur">По длительности</option>
-        </select>
+        <span class="count">5 ч 58 мин</span>
       </div>
       <div class="chips" id="chFilters" style="margin-bottom:14px">
         <button class="chip" data-filter="all" aria-pressed="true">Все<span class="n">6</span></button>
@@ -821,7 +817,7 @@ var S={speed:1,skip:15,auto:true,mark:true,vol:1,muted:false,theme:'night',scale
 })();
 function saveS(){jset(SKEY,S);}
 
-var cur=null, previewTime=0, openMenu=null, filter='all', sortCh='order';
+var cur=null, previewTime=0, openMenu=null, filter='all';
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
@@ -1046,7 +1042,7 @@ function renderResume(){
   }
 }
 
-/* ---------- render: chapters ---------- */
+/* ---------- render: chapters (always in book order) ---------- */
 function renderChapters(){
   var counts={all:CH.length,progress:0,new:0,done:0};
   CH.forEach(function(c){counts[stateOf(c)]++;});
@@ -1057,8 +1053,6 @@ function renderChapters(){
     chips[i].querySelector('.n').textContent=counts[f];
   }
   var list=CH.filter(function(c){return filter==='all'||stateOf(c)===filter;});
-  if(sortCh==='left')list=list.slice().sort(function(a,b){return (a.sec-listenedOf(a))-(b.sec-listenedOf(b));});
-  if(sortCh==='dur')list=list.slice().sort(function(a,b){return a.sec-b.sec;});
   $('chCount').textContent=list.length+(list.length===CH.length?'':' из 6');
 
   var box=$('chapters');
@@ -1409,7 +1403,6 @@ $('chFilters').addEventListener('click',function(e){
   if(!b)return;
   filter=b.dataset.filter;renderChapters();sfx('tick');
 });
-$('chSort').addEventListener('change',function(){sortCh=this.value;renderChapters();});
 
 /* ---------- settings events ---------- */
 $('setSpeed').addEventListener('click',function(e){
