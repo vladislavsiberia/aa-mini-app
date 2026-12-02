@@ -553,9 +553,8 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
         </span>
         <span class="resume-txt"><b id="resumeTitle">Продолжить прослушивание</b><span id="resumeSub"></span></span>
         <button class="btn primary" id="resumeBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Продолжить
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="resumeBtnLabel">Продолжить</span>
         </button>
-        <button class="btn ghost sm" id="restartBtn">С начала книги</button>
       </div>
     </section>
 
@@ -997,6 +996,7 @@ function renderResume(){
   if(any){
     box.classList.add('on');
     $('resumeTitle').textContent=(r.t>15?'Продолжить: ':'Начать: ')+r.ch.title;
+    $('resumeBtnLabel').textContent=r.t>15?'Продолжить':'Начать';
     $('resumeSub').textContent=r.t>15
       ? 'вы остановились на '+fmt(r.t)+' из '+r.ch.dur
       : 'следующая непрослушанная глава · '+r.ch.dur;
@@ -1382,7 +1382,6 @@ $('uiSound').addEventListener('click',function(){
   toast('Звуки интерфейса '+(S.ui?'включены':'выключены')+'.','info',null,1900);
 });
 $('resumeBtn').addEventListener('click',function(){var r=resumeTarget();play(r.ch,r.t);sfx('play');});
-$('restartBtn').addEventListener('click',function(){play(CH[0],0);sfx('play');});
 $('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
 /* ---------- reset dialog ---------- */
