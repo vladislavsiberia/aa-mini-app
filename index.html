@@ -270,20 +270,37 @@ select.sel:focus{border-color:var(--amber)}
 .ch-eq i:nth-child(3){animation-delay:.4s}
 @keyframes chEq{0%,100%{height:5px}50%{height:18px}}
 
-/* кнопка меню главы — явная, с подписью */
-.ch-menu{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
-  height:38px;padding:0 14px;border-radius:11px;
-  background:var(--surface-3);border:1px solid var(--line-2);
-  color:var(--text-2);font-size:.76rem;font-weight:700;letter-spacing:.01em;
-  box-shadow:0 2px 8px rgba(0,0,0,.18);transition:.18s}
-.ch-menu:hover{background:var(--surface);color:var(--text);border-color:var(--amber);transform:translateY(-1px)}
-.ch-menu:active{transform:scale(.95)}
-.ch-menu svg{width:16px;height:16px;flex:0 0 16px}
+/* кнопка меню главы — подсвечена янтарём на всех экранах */
+.ch-menu{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex:0 0 auto;height:38px;padding:0 14px;border-radius:11px;
+  background:color-mix(in srgb,var(--amber) 16%,var(--surface-3));
+  border:1px solid color-mix(in srgb,var(--amber) 50%,transparent);
+  color:var(--amber);font-size:.76rem;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 2px 10px rgba(255,138,61,.22),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:.18s}
+.ch-menu:hover{background:color-mix(in srgb,var(--amber) 28%,var(--surface-3));
+  border-color:var(--amber);color:var(--amber);transform:translateY(-1px);
+  box-shadow:0 6px 18px rgba(255,138,61,.34)}
+.ch-menu:active{transform:scale(.94)}
+.ch-menu svg{width:17px;height:17px;flex:0 0 17px}
 .chapter.open .ch-menu{background:linear-gradient(145deg,var(--amber),var(--amber-2));
-  color:#0A1418;border-color:transparent;box-shadow:0 6px 18px rgba(255,138,61,.3)}
+  color:#0A1418;border-color:transparent;box-shadow:0 6px 20px rgba(255,138,61,.42)}
+.ch-menu.hint::after{content:"";position:absolute;inset:-5px;border-radius:15px;
+  border:2px solid color-mix(in srgb,var(--amber) 65%,transparent);
+  animation:menuHint 2.2s ease-out infinite;pointer-events:none}
+@keyframes menuHint{
+  0%{opacity:.9;transform:scale(.94)}
+  70%{opacity:0;transform:scale(1.14)}
+  100%{opacity:0;transform:scale(1.14)}
+}
 @media(max-width:430px){
-  .ch-menu{width:40px;height:40px;padding:0}
+  .ch-menu{width:42px;height:42px;padding:0;border-radius:13px;
+    background:color-mix(in srgb,var(--amber) 22%,var(--surface-3));
+    border:1.5px solid color-mix(in srgb,var(--amber) 62%,transparent);
+    box-shadow:0 3px 14px rgba(255,138,61,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+  .ch-menu svg{width:19px;height:19px;flex:0 0 19px}
   .ch-menu .lbl{display:none}
+  .ch-menu.hint::after{inset:-6px;border-radius:17px}
 }
 .ch-actions{display:none;gap:7px;flex-wrap:wrap;padding:0 14px 13px 69px}
 .chapter.open .ch-actions{display:flex;animation:rise .3s ease forwards}
@@ -756,7 +773,7 @@ var CH=[
 ];
 var TOTAL=CH.reduce(function(s,c){return s+c.sec;},0);
 var SPEEDS=[1,1.25,1.5];
-var SKEY='aa_settings_v2';
+var SKEY='aa_settings_v2', HKEY='aa_menu_hint_v1';
 
 /* ---------- storage ---------- */
 var mem={}, storageOK=true;
@@ -790,6 +807,7 @@ var S={speed:1,skip:15,auto:true,mark:true,vol:1,muted:false,theme:'night',scale
 function saveS(){jset(SKEY,S);}
 
 var cur=null, previewTime=0, openMenu=null;
+var menuHintDone = rd(HKEY,'0')==='1';
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
@@ -1022,6 +1040,7 @@ function renderChapters(){
     if(done) statusHtml='<span class="ch-status">Прослушано полностью</span>';
     else if(st==='progress') statusHtml='<span class="ch-status">Продолжить с '+fmt(t)+'</span>';
     var ariaStatus=done?'прослушано полностью':(st==='progress'?'продолжить с '+fmt(t):'начать сначала');
+    var hint=(!menuHintDone && c.id===1 && openMenu===null)?' hint':'';
     return '<article class="chapter'+(isCur?' active':'')+(playing?' playing':'')+(openMenu===c.id?' open':'')+'" data-id="'+c.id+'">'+
       '<div class="ch-row">'+
         '<button type="button" class="ch-main" data-act="play" aria-label="'+esc(full(c)+', '+ariaStatus)+'">'+
@@ -1036,13 +1055,13 @@ function renderChapters(){
           '</span>'+
           (playing?'<span class="ch-eq" aria-hidden="true"><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i></span>':'')+
         '</button>'+
-        '<button type="button" class="ch-menu" data-act="menu" title="Действия с главой" aria-label="Действия с главой" aria-expanded="'+(openMenu===c.id)+'">'+
-          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>'+
+        '<button type="button" class="ch-menu'+hint+'" data-act="menu" title="Действия с главой" aria-label="Действия с главой" aria-expanded="'+(openMenu===c.id)+'">'+
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'+
           '<span class="lbl">Ещё</span>'+
         '</button>'+
       '</div>'+
       '<div class="ch-actions">'+
-        '<button type="button" class="btn sm" data-act="fromstart">С начала</button>'+
+        '<button type="button" class="btn sm" data-act="fromstart">Сначала</button>'+
         '<button type="button" class="btn sm" data-act="toggledone">'+(done?'Снять отметку':'Отметить прослушанной')+'</button>'+
       '</div>'+
     '</article>';
@@ -1319,7 +1338,11 @@ $('chapters').addEventListener('click',function(e){
   var actEl=e.target.closest('[data-act]');
   if(!actEl||!c)return;
   var act=actEl.dataset.act;
-  if(act==='menu'){openMenu=(openMenu===id)?null:id;renderChapters();sfx('tick');return;}
+  if(act==='menu'){
+    if(!menuHintDone){menuHintDone=true;wr(HKEY,'1');}
+    openMenu=(openMenu===id)?null:id;
+    renderChapters();sfx('tick');return;
+  }
   if(act==='play'){
     var t=getT(id);
     play(c,(t>15&&!isDone(id)&&t<c.sec-25)?t:0);sfx('play');return;
