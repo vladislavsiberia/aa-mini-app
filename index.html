@@ -244,7 +244,7 @@ select.sel:focus{border-color:var(--amber)}
 .chapter.active{border-color:color-mix(in srgb,var(--amber) 60%,transparent);
   background:linear-gradient(120deg,color-mix(in srgb,var(--amber) 12%,var(--surface-2)),var(--surface-2) 60%);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--amber) 24%,transparent),0 8px 26px rgba(255,176,32,.12)}
-.ch-row{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px}
+.ch-row{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px}
 .ch-main{display:flex;align-items:center;gap:13px;flex:1;min-width:0;text-align:left;
   padding:0;border-radius:10px;transition:transform .18s}
 .ch-main:active{transform:scale(.995)}
@@ -260,7 +260,8 @@ select.sel:focus{border-color:var(--amber)}
   padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--text) 7%,transparent)}
 .ch-name{display:block;font-family:var(--font-display);font-weight:700;font-size:1rem;
   line-height:1.3;margin-top:3px}
-.ch-bar{display:block;height:5px;border-radius:4px;margin-top:7px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.ch-status{display:block;font-size:.75rem;color:var(--text-2);margin-top:4px;font-variant-numeric:tabular-nums}
+.ch-bar{display:block;height:5px;border-radius:4px;margin-top:8px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
 .ch-bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.25,1)}
 .ch-eq{display:flex;align-items:flex-end;gap:3px;height:18px;width:21px;flex:0 0 21px}
 .ch-eq i{width:3px;flex:0 0 3px;height:5px;border-radius:2px;background:var(--amber);display:block;
@@ -268,15 +269,22 @@ select.sel:focus{border-color:var(--amber)}
 .ch-eq i:nth-child(2){animation-delay:.2s}
 .ch-eq i:nth-child(3){animation-delay:.4s}
 @keyframes chEq{0%,100%{height:5px}50%{height:18px}}
-.ch-menu{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;
-  color:var(--text-2);background:var(--surface-3);border:1px solid var(--line-2);
-  box-shadow:0 2px 8px rgba(0,0,0,.28);transition:.18s}
-.ch-menu:hover{background:color-mix(in srgb,var(--amber) 18%,var(--surface-3));color:var(--amber);
-  border-color:color-mix(in srgb,var(--amber) 45%,transparent);transform:translateY(-1px)}
-.ch-menu:active{transform:scale(.93)}
+
+/* кнопка меню главы — явная, с подписью */
+.ch-menu{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
+  height:38px;padding:0 14px;border-radius:11px;
+  background:var(--surface-3);border:1px solid var(--line-2);
+  color:var(--text-2);font-size:.76rem;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);transition:.18s}
+.ch-menu:hover{background:var(--surface);color:var(--text);border-color:var(--amber);transform:translateY(-1px)}
+.ch-menu:active{transform:scale(.95)}
+.ch-menu svg{width:16px;height:16px;flex:0 0 16px}
 .chapter.open .ch-menu{background:linear-gradient(145deg,var(--amber),var(--amber-2));
-  color:#0A1418;border-color:transparent;box-shadow:0 4px 14px rgba(255,138,61,.35)}
-.ch-menu svg{width:18px;height:18px}
+  color:#0A1418;border-color:transparent;box-shadow:0 6px 18px rgba(255,138,61,.3)}
+@media(max-width:430px){
+  .ch-menu{width:40px;height:40px;padding:0}
+  .ch-menu .lbl{display:none}
+}
 .ch-actions{display:none;gap:7px;flex-wrap:wrap;padding:0 14px 13px 69px}
 .chapter.open .ch-actions{display:flex;animation:rise .3s ease forwards}
 @media(max-width:520px){.ch-actions{padding-left:14px}}
@@ -808,12 +816,6 @@ function stateOf(c){
   if(getT(c.id)>15)return 'progress';
   return 'new';
 }
-function statusOf(c){
-  var st=stateOf(c);
-  if(st==='done')return 'Прослушано полностью';
-  if(st==='progress')return 'Продолжить с '+fmt(getT(c.id));
-  return 'Начать сначала';
-}
 function say(t){$('live').textContent=t;}
 
 /* ---------- ui sounds ---------- */
@@ -1016,21 +1018,27 @@ function renderChapters(){
     var pct=done?100:Math.min(100,(t/c.sec)*100);
     var isCur=cur&&cur.id===c.id;
     var playing=isCur&&!audio.paused;
+    var statusHtml='';
+    if(done) statusHtml='<span class="ch-status">Прослушано полностью</span>';
+    else if(st==='progress') statusHtml='<span class="ch-status">Продолжить с '+fmt(t)+'</span>';
+    var ariaStatus=done?'прослушано полностью':(st==='progress'?'продолжить с '+fmt(t):'начать сначала');
     return '<article class="chapter'+(isCur?' active':'')+(playing?' playing':'')+(openMenu===c.id?' open':'')+'" data-id="'+c.id+'">'+
       '<div class="ch-row">'+
-        '<button type="button" class="ch-main" data-act="play" aria-label="'+esc(full(c)+', '+statusOf(c))+'">'+
+        '<button type="button" class="ch-main" data-act="play" aria-label="'+esc(full(c)+', '+ariaStatus)+'">'+
           '<span class="ch-num'+(done?' done':'')+'" style="background:'+c.hue+'">'+
             (done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>':c.id)+
           '</span>'+
           '<span class="ch-info">'+
             '<span class="ch-kicker-row"><span class="ch-kicker">'+esc(c.title)+'</span><span class="ch-dur">'+c.dur+'</span></span>'+
             '<span class="ch-name">'+esc(c.name)+'</span>'+
+            statusHtml+
             '<span class="ch-bar"><i style="width:'+pct+'%;background:'+(done?'var(--ok)':c.hue)+'"></i></span>'+
           '</span>'+
           (playing?'<span class="ch-eq" aria-hidden="true"><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i></span>':'')+
         '</button>'+
         '<button type="button" class="ch-menu" data-act="menu" title="Действия с главой" aria-label="Действия с главой" aria-expanded="'+(openMenu===c.id)+'">'+
-          '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>'+
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>'+
+          '<span class="lbl">Ещё</span>'+
         '</button>'+
       '</div>'+
       '<div class="ch-actions">'+
