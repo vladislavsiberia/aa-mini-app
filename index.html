@@ -206,9 +206,9 @@ body.playing .cover-shine::after{animation-play-state:running}
   background:linear-gradient(145deg,var(--amber),var(--coral));color:#10242B;
   box-shadow:0 6px 18px rgba(255,138,61,.34)}
 .resume-ico svg{width:22px;height:22px}
-.resume-txt{flex:1 1 190px;min-width:0}
-.resume-txt b{display:block;font-size:.98rem;font-family:var(--font-display)}
-.resume-txt span{font-size:.78rem;color:var(--text-2);font-variant-numeric:tabular-nums}
+.resume-txt{flex:1 1 210px;min-width:0}
+.resume-txt b{display:block;font-size:.98rem;font-family:var(--font-display);line-height:1.3}
+.resume-txt span{display:block;font-size:.78rem;color:var(--text-2);font-variant-numeric:tabular-nums;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 18px;border-radius:12px;font-size:.86rem;font-weight:700;
   background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);transition:.18s;white-space:nowrap}
@@ -261,10 +261,13 @@ select.sel:focus{border-color:var(--amber)}
 .ch-num.done{background:var(--ok)!important}
 .ch-num svg{width:19px;height:19px}
 .ch-info{flex:1;min-width:0}
-.ch-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:700;font-size:.95rem}
+.ch-kicker-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ch-kicker{font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--text-3)}
 .ch-dur{font-size:.7rem;color:var(--text-3);font-weight:500;font-variant-numeric:tabular-nums;
   padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--text) 7%,transparent)}
-.ch-status{display:block;font-size:.75rem;color:var(--text-2);margin-top:3px;font-variant-numeric:tabular-nums}
+.ch-name{display:block;font-family:var(--font-display);font-weight:700;font-size:1rem;
+  line-height:1.3;margin-top:3px}
+.ch-status{display:block;font-size:.75rem;color:var(--text-2);margin-top:4px;font-variant-numeric:tabular-nums}
 .ch-bar{display:block;height:5px;border-radius:4px;margin-top:7px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
 .ch-bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.25,1)}
 .ch-eq{display:flex;align-items:flex-end;gap:3px;height:18px;width:21px;flex:0 0 21px}
@@ -287,8 +290,8 @@ select.sel:focus{border-color:var(--amber)}
   background:color-mix(in srgb,var(--cyan) 9%,var(--surface-2));
   border:1px solid color-mix(in srgb,var(--cyan) 26%,transparent);font-size:.8rem;color:var(--text-2)}
 .upnext svg{width:16px;height:16px;color:var(--cyan);flex:0 0 16px}
+.upnext .un-txt{flex:1;min-width:0;line-height:1.35}
 .upnext b{color:var(--text)}
-.upnext .spacer{flex:1}
 
 /* ============ SETTINGS ============ */
 .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px}
@@ -352,7 +355,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .seek:hover .seek-tip,.seek.drag .seek-tip{opacity:1}
 .p-wrap{max-width:1240px;margin:0 auto;padding:10px clamp(12px,3vw,26px) 12px;
   display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.p-info{display:flex;align-items:center;gap:11px;flex:1 1 210px;min-width:0}
+.p-info{display:flex;align-items:center;gap:11px;flex:1 1 240px;min-width:0}
 .p-badge{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;
   font-weight:800;font-size:.9rem;color:#0A1418;font-variant-numeric:tabular-nums;
   background:var(--surface-3);transition:.3s}
@@ -576,8 +579,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/>
         </svg>
-        <span>Далее: <b id="upNextTitle">Глава 2</b></span>
-        <span class="spacer"></span>
+        <span class="un-txt">Далее: <b id="upNextTitle">Глава 2 · Золотой ключик</b></span>
         <button class="btn sm ghost" id="upNextBtn">Включить</button>
       </div>
     </section>
@@ -678,7 +680,7 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
     <div class="p-info">
       <span class="p-badge" id="pBadge">1</span>
       <span class="p-meta">
-        <span class="p-title" id="pTitle">Глава 1 · Чак Ч.</span>
+        <span class="p-title" id="pTitle">Предисловие. Введение. Проблема</span>
         <span class="p-time">
           <span id="pCur">0:00</span><span class="sep">/</span><span id="pDur">1:14:53</span>
           <span class="p-eq" id="pEq" aria-hidden="true"></span>
@@ -752,12 +754,12 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
 var BASE='https://archive.org/download/01_20261126_20261126_2044/';
 function file(n){return BASE+(n<10?'0':'')+n+'-%D0%A7%D0%B0%D0%BA%20%D0%A7.mp3';}
 var CH=[
- {id:1,title:'Глава 1',dur:'01:14:53',sec:4493,url:file(1),hue:'var(--ch1)'},
- {id:2,title:'Глава 2',dur:'01:11:50',sec:4310,url:file(2),hue:'var(--ch2)'},
- {id:3,title:'Глава 3',dur:'01:09:34',sec:4174,url:file(3),hue:'var(--ch3)'},
- {id:4,title:'Глава 4',dur:'54:39',   sec:3279,url:file(4),hue:'var(--ch4)'},
- {id:5,title:'Глава 5',dur:'23:00',   sec:1380,url:file(5),hue:'var(--ch5)'},
- {id:6,title:'Глава 6',dur:'01:04:26',sec:3866,url:file(6),hue:'var(--ch6)'}
+ {id:1,title:'Глава 1',name:'Предисловие. Введение. Проблема',dur:'01:14:53',sec:4493,url:file(1),hue:'var(--ch1)'},
+ {id:2,title:'Глава 2',name:'Золотой ключик',               dur:'01:11:50',sec:4310,url:file(2),hue:'var(--ch2)'},
+ {id:3,title:'Глава 3',name:'Сила правды',                  dur:'01:09:34',sec:4174,url:file(3),hue:'var(--ch3)'},
+ {id:4,title:'Глава 4',name:'Трезвость — духовный отдых',   dur:'54:39',   sec:3279,url:file(4),hue:'var(--ch4)'},
+ {id:5,title:'Глава 5',name:'Блудный сын',                  dur:'23:00',   sec:1380,url:file(5),hue:'var(--ch5)'},
+ {id:6,title:'Глава 6',name:'Вопросы и ответы. Эпилог',     dur:'01:04:26',sec:3866,url:file(6),hue:'var(--ch6)'}
 ];
 var TOTAL=CH.reduce(function(s,c){return s+c.sec;},0);
 var SPEEDS=[1,1.25,1.5];
@@ -813,6 +815,7 @@ function human(s){
 }
 function shortDur(s){var h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?h+'ч '+m+'м':m+'м';}
 function chById(id){for(var i=0;i<CH.length;i++)if(CH[i].id===id)return CH[i];return null;}
+function full(c){return c.title+' · '+c.name;}
 function listenedOf(c){return isDone(c.id)?c.sec:Math.min(getT(c.id),c.sec);}
 function totalListened(){return CH.reduce(function(s,c){return s+listenedOf(c);},0);}
 function stateOf(c){
@@ -894,7 +897,8 @@ function play(ch,start){
   $('pError').classList.remove('on');
   $('pBadge').textContent=ch.id;
   $('pBadge').style.background=ch.hue;
-  $('pTitle').textContent=ch.title+' · Чак Ч.';
+  $('pTitle').textContent=ch.name;
+  $('pTitle').title=full(ch);
   $('pDur').textContent=ch.dur;
   if(!same||audio.src!==ch.url){
     loadToken++;
@@ -918,7 +922,7 @@ function play(ch,start){
   if(p&&p.catch)p.catch(function(){document.body.classList.remove('playing');});
   wr('last_chapter',String(ch.id));
   renderChapters();renderResume();renderStats();paintSeek();
-  say('Воспроизводится '+ch.title);
+  say('Воспроизводится '+full(ch));
 }
 function toggle(){
   if(!cur||!audio.src){var r0=resumeTarget();play(r0.ch,r0.t);sfx('play');return;}
@@ -975,10 +979,11 @@ function renderStats(){
     CH.forEach(function(c){
       var s=document.createElement('span');
       s.className='seg';s.style.flex=String(c.sec);s.dataset.id=c.id;
-      s.title=c.title+' · '+c.dur;
+      s.title=full(c)+' · '+c.dur;
       s.innerHTML='<i style="background:'+c.hue+'"></i>';
       bar.appendChild(s);
       var l=document.createElement('span');
+      l.title=full(c);
       l.innerHTML='<b style="background:'+c.hue+'"></b>'+c.id;
       leg.appendChild(l);
     });
@@ -995,7 +1000,7 @@ function renderResume(){
   var any=CH.some(function(c){return stateOf(c)!=='new';});
   if(any){
     box.classList.add('on');
-    $('resumeTitle').textContent=(r.t>15?'Продолжить: ':'Начать: ')+r.ch.title;
+    $('resumeTitle').textContent=(r.t>15?'Продолжить: ':'Начать: ')+full(r.ch);
     $('resumeBtnLabel').textContent=r.t>15?'Продолжить':'Начать';
     $('resumeSub').textContent=r.t>15
       ? 'вы остановились на '+fmt(r.t)+' из '+r.ch.dur
@@ -1006,7 +1011,7 @@ function renderResume(){
   var wrap=$('upNext');
   if(next){
     wrap.style.display='';
-    $('upNextTitle').textContent=next.title+' · '+next.dur;
+    $('upNextTitle').textContent=full(next)+' · '+next.dur;
     $('upNextBtn').dataset.id=next.id;
   }else{
     wrap.style.display='none';
@@ -1037,15 +1042,16 @@ function renderChapters(){
     var pct=done?100:Math.min(100,(t/c.sec)*100);
     var isCur=cur&&cur.id===c.id;
     var playing=isCur&&!audio.paused;
-    var status=done?'Прослушано полностью':(st==='progress'?'Продолжить с '+fmt(t):'Начать сначала · '+c.dur);
+    var status=done?'Прослушано полностью':(st==='progress'?'Продолжить с '+fmt(t):'Начать сначала');
     return '<article class="chapter'+(isCur?' active':'')+(playing?' playing':'')+(openMenu===c.id?' open':'')+'" data-id="'+c.id+'">'+
       '<div class="ch-row">'+
-        '<button type="button" class="ch-main" data-act="play" aria-label="'+esc(c.title+', '+status)+'">'+
+        '<button type="button" class="ch-main" data-act="play" aria-label="'+esc(full(c)+', '+status)+'">'+
           '<span class="ch-num'+(done?' done':'')+'" style="background:'+c.hue+'">'+
             (done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>':c.id)+
           '</span>'+
           '<span class="ch-info">'+
-            '<span class="ch-title">'+esc(c.title)+'<span class="ch-dur">'+c.dur+'</span></span>'+
+            '<span class="ch-kicker-row"><span class="ch-kicker">'+esc(c.title)+'</span><span class="ch-dur">'+c.dur+'</span></span>'+
+            '<span class="ch-name">'+esc(c.name)+'</span>'+
             '<span class="ch-status">'+esc(status)+'</span>'+
             '<span class="ch-bar"><i style="width:'+pct+'%;background:'+(done?'var(--ok)':c.hue)+'"></i></span>'+
           '</span>'+
@@ -1228,7 +1234,7 @@ audio.addEventListener('ended',function(){
   var next=chById(finished.id+1);
   renderStats();renderResume();
   if(next&&S.auto){
-    toast(finished.title+' завершена — включаем '+next.title.toLowerCase()+'.','ok');
+    toast(finished.title+' завершена. Включаем: '+next.name,'ok');
     play(next,0);
   }else{
     renderChapters();paintSeek();
@@ -1239,7 +1245,7 @@ audio.addEventListener('error',function(){
   if(!cur||!audio.src)return;
   $('btnPlay').classList.remove('loading');
   document.body.classList.remove('playing');
-  $('pErrorText').textContent='Не удалось загрузить «'+cur.title+'». Проверьте соединение и попробуйте снова.';
+  $('pErrorText').textContent='Не удалось загрузить «'+full(cur)+'». Проверьте соединение и попробуйте снова.';
   $('pError').classList.add('on');
 });
 
@@ -1345,7 +1351,7 @@ $('chapters').addEventListener('click',function(e){
     setDone(id,!was);
     if(!was)setT(id,0);
     renderChapters();renderStats();renderResume();sfx('mark');
-    toast(was?('Отметка снята: '+c.title):(c.title+' отмечена как прослушанная'),'ok',function(){
+    toast(was?('Отметка снята: '+full(c)):(c.title+' отмечена как прослушанная'),'ok',function(){
       setDone(id,was);setT(id,prevT);renderChapters();renderStats();renderResume();
     });
   }
@@ -1435,7 +1441,8 @@ applyTheme();applySpeed();applySkip();applyVolUI();applyScale();applySwitches();
   cur=r.ch;previewTime=r.t;
   $('pBadge').textContent=r.ch.id;
   $('pBadge').style.background=r.ch.hue;
-  $('pTitle').textContent=r.ch.title+' · Чак Ч.';
+  $('pTitle').textContent=r.ch.name;
+  $('pTitle').title=full(r.ch);
   $('topLive').textContent='Готово к прослушиванию · '+r.ch.title;
 })();
 renderChapters();renderStats();renderResume();paintSeek();
