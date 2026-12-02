@@ -115,17 +115,10 @@ button{cursor:pointer;background:none;border:none}
 .brand-txt b{display:block;font-family:var(--font-display);font-size:.98rem;line-height:1.15;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-txt span{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
-.top-live{display:flex;align-items:center;gap:9px;margin-left:auto;min-width:0;
-  padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.top-live{display:flex;align-items:center;margin-left:auto;min-width:0;
+  padding:7px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
 .top-live .lbl{font-size:.74rem;color:var(--text-2);white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis;max-width:34vw;font-variant-numeric:tabular-nums}
-.mini-eq{display:flex;align-items:flex-end;gap:2px;height:14px}
-.mini-eq i{width:3px;height:4px;border-radius:2px;background:var(--amber);display:block}
-body.playing .mini-eq i{animation:miniEq .9s ease-in-out infinite}
-body.playing .mini-eq i:nth-child(2){animation-delay:.15s;background:var(--cyan)}
-body.playing .mini-eq i:nth-child(3){animation-delay:.3s;background:var(--green)}
-body.playing .mini-eq i:nth-child(4){animation-delay:.45s;background:var(--magenta)}
-@keyframes miniEq{0%,100%{height:4px}50%{height:14px}}
 .top-pct{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;
   font-variant-numeric:tabular-nums;color:var(--text-2)}
 .top-pct .ring{width:26px;height:26px;flex:0 0 26px}
@@ -275,10 +268,10 @@ select.sel:focus{border-color:var(--amber)}
 .ch-bar{display:block;height:5px;border-radius:4px;margin-top:7px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
 .ch-bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.25,1)}
 .ch-eq{display:flex;align-items:flex-end;gap:3px;height:18px;width:21px;flex:0 0 21px}
-.ch-eq i{width:3px;flex:0 0 3px;height:5px;border-radius:2px;background:var(--amber);display:block}
-.chapter.playing .ch-eq i{animation:chEq .85s ease-in-out infinite}
-.chapter.playing .ch-eq i:nth-child(2){animation-delay:.2s}
-.chapter.playing .ch-eq i:nth-child(3){animation-delay:.4s}
+.ch-eq i{width:3px;flex:0 0 3px;height:5px;border-radius:2px;background:var(--amber);display:block;
+  animation:chEq .85s ease-in-out infinite}
+.ch-eq i:nth-child(2){animation-delay:.2s}
+.ch-eq i:nth-child(3){animation-delay:.4s}
 @keyframes chEq{0%,100%{height:5px}50%{height:18px}}
 .ch-menu{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
   color:var(--text-3);border:1px solid transparent;transition:.18s}
@@ -479,7 +472,6 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(5px)}
     <span class="brand-txt"><b>Новые очки</b><span>Чак Ч. · спикерская</span></span>
   </div>
   <div class="top-live">
-    <span class="mini-eq"><i></i><i></i><i></i><i></i></span>
     <span class="lbl" id="topLive">Выберите главу</span>
   </div>
   <div class="top-pct" title="Общий прогресс книги">
@@ -1057,7 +1049,7 @@ function renderChapters(){
             '<span class="ch-status">'+esc(status)+'</span>'+
             '<span class="ch-bar"><i style="width:'+pct+'%;background:'+(done?'var(--ok)':c.hue)+'"></i></span>'+
           '</span>'+
-          (isCur?'<span class="ch-eq"><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i></span>':'')+
+          (playing?'<span class="ch-eq" aria-hidden="true"><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i><i style="background:'+c.hue+'"></i></span>':'')+
         '</button>'+
         '<button type="button" class="ch-menu" data-act="menu" aria-label="Действия с главой" aria-expanded="'+(openMenu===c.id)+'">'+
           '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>'+
@@ -1066,7 +1058,6 @@ function renderChapters(){
       '<div class="ch-actions">'+
         '<button type="button" class="btn sm" data-act="fromstart">С начала</button>'+
         '<button type="button" class="btn sm" data-act="toggledone">'+(done?'Снять отметку':'Отметить прослушанной')+'</button>'+
-        '<button type="button" class="btn sm" data-act="resetch">Сбросить главу</button>'+
       '</div>'+
     '</article>';
   }).join('');
@@ -1356,15 +1347,6 @@ $('chapters').addEventListener('click',function(e){
     renderChapters();renderStats();renderResume();sfx('mark');
     toast(was?('Отметка снята: '+c.title):(c.title+' отмечена как прослушанная'),'ok',function(){
       setDone(id,was);setT(id,prevT);renderChapters();renderStats();renderResume();
-    });
-    return;
-  }
-  if(act==='resetch'){
-    var pT=getT(id),pD=isDone(id);
-    setT(id,0);setDone(id,false);
-    renderChapters();renderStats();renderResume();sfx('del');
-    toast('Прогресс главы сброшен.','warn',function(){
-      setT(id,pT);setDone(id,pD);renderChapters();renderStats();renderResume();
     });
   }
 });
